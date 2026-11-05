@@ -19,6 +19,43 @@ use MediaWiki\MediaWikiServices;
 class TruglassTemplate extends BaseTemplate {
 
 	/**
+	 * Backwards compatibility method to get personal tools the "classic way" that doesn't trigger
+	 * deprecation warnings (T422975).
+	 *
+	 * @return array
+	 */
+	private function getPersonalToolsClassic() {
+		$cNav = $this->get( 'content_navigation' );
+		$personalTools = array_merge(
+			$cNav['user-interface-preferences'],
+			$cNav['user-page'],
+			$cNav['notifications'],
+			$cNav['user-menu']
+		);
+
+		return $this->getSkin()->getPersonalToolsForMakeListItem( $personalTools );
+	}
+
+	/**
+	 * Backwards compatibility method to get content actions the "classic way" that doesn't trigger
+	 * deprecation warnings (T423303).
+	 *
+	 * @return array
+	 */
+	private function getContentActionsClassic() {
+		$cNav = $this->get( 'content_navigation' );
+		$contentActions = [];
+		$menus = $this->getSkin()->getOptions()['menus'];
+		$contentActionMenus = array_diff( $menus, [
+			'user-menu', 'notifications', 'user-interface-preferences', 'user-page'
+		] );
+		foreach ( $contentActionMenus as $key ) {
+			$contentActions = array_merge( $contentActions, $cNav[$key] );
+		}
+		return $contentActions;
+	}
+
+	/**
 	 * Template filter callback for Truglass skin.
 	 * Takes an associative array of data set from a SkinTemplate-based
 	 * class, and a wrapper for MediaWiki's localization database, and
@@ -37,7 +74,7 @@ class TruglassTemplate extends BaseTemplate {
 						<div id="ptools" class="noprint">
 							<ul>
 							<?php
-							foreach ( $this->getPersonalTools() as $key => $item ) {
+							foreach ( $this->getPersonalToolsClassic() as $key => $item ) {
 								echo $this->makeListItem( $key, $item );
 							}
 							?>
@@ -57,8 +94,8 @@ class TruglassTemplate extends BaseTemplate {
 					<tbody>
 						<tr>
 							<td>
-							<?php foreach ( $this->data['content_actions'] as $key => $tab ) { ?>
-								<?php if ( !preg_match( "/^(article|talk|nstab-main|nstab-user|nstab-wp|nstab-image|nstab-mediawiki|nstab-template|nstab-help|nstab-category)$/", $key ) ) { ?>
+							<?php foreach ( $this->getContentActionsClassic() as $key => $tab ) { ?>
+								<?php if ( !preg_match( "/^(main|article|talk|main|user|wp|image|mediawiki|template|help|category)$/", $key ) ) { ?>
 									<span id="ca-<?php echo htmlspecialchars( $key ) ?>"><a href="<?php echo htmlspecialchars( $tab['href'] ) ?>"<?php if ( isset( $tab['class'] ) && $tab['class'] ) { ?> class="<?php echo htmlspecialchars( $tab['class'] ) ?>"<?php } ?> title="<?php echo htmlspecialchars( Linker::titleAttrib( $tab['id'], 'withaccess' ), ENT_QUOTES ) ?>" accesskey="<?php echo htmlspecialchars( Linker::accesskey( $tab['id'] ), ENT_QUOTES ) ?>"><?php echo htmlspecialchars( $tab['text'] ) ?></a></span>
 								<?php } ?>
 							<?php } ?>
@@ -269,12 +306,12 @@ class TruglassTemplate extends BaseTemplate {
 	function cactions() {
 ?>
 						<div id="cactions" class="noprint">
-							<?php foreach ( $this->data['content_actions'] as $key => $tab ) { ?>
-								<?php if ( preg_match( "/^(nstab-main|nstab-user|nstab-project|nstab-image|nstab-mediawiki|nstab-template|nstab-help|nstab-category)$/", $key ) ) { ?>
+							<?php foreach ( $this->getContentActionsClassic() as $key => $tab ) { ?>
+								<?php if ( preg_match( "/^(main|user|project|image|mediawiki|template|help|category)$/", $key ) ) { ?>
 									<div id="contentpages"><span id="ca-<?php echo htmlspecialchars( $key ) ?>">[ <a href="<?php echo htmlspecialchars( $tab['href'] ) ?>"<?php if( $tab['class'] ) { ?> class="<?php echo htmlspecialchars( $tab['class'] ) ?>"<?php } ?>><?php echo htmlspecialchars( $tab['text'] ) ?></a></span>
 								<?php } elseif( preg_match( "/^(talk)$/", $key ) ) { ?>
 									<span id="ca-<?php echo htmlspecialchars( $key ) ?>"><a href="<?php echo htmlspecialchars( $tab['href'] ) ?>"<?php if( $tab['class'] ) { ?> class="<?php echo htmlspecialchars( $tab['class'] ) ?>"<?php } ?>><?php echo htmlspecialchars( $tab['text'] ) ?></a> ]</span></div>
-								<?php } elseif( preg_match( "/^(article|nstab-special)$/", $key ) ) { ?>
+								<?php } elseif( preg_match( "/^(article|special)$/", $key ) ) { ?>
 									<div id="contentpages"><span id="ca-<?php echo htmlspecialchars( $key ) ?>">[ <a href="<?php echo htmlspecialchars( $tab['href'] ) ?>"<?php if( $tab['class'] ) { ?> class="<?php echo htmlspecialchars( $tab['class'] ) ?>"<?php } ?>><?php echo htmlspecialchars( $tab['text'] ) ?></a> ]</span></div><br />
 								<?php } ?>
 							<?php } ?>

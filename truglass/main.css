@@ -379,16 +379,16 @@ h1#title {
 }
 
 #cactions span#ca-article,
-#cactions span#ca-nstab-special,
-#cactions span#ca-nstab-main,
-#cactions span#ca-nstab-user,
-#cactions span#ca-nstab-project,
-#cactions span#ca-nstab-image,
-#cactions span#ca-nstab-mediawiki,
-#cactions span#ca-nstab-template,
-#cactions span#ca-nstab-help,
-#cactions span#ca-nstab-category,
-#cactions span#ca-nstab-forum,
+#cactions span#ca-special,
+#cactions span#ca-main,
+#cactions span#ca-user,
+#cactions span#ca-project,
+#cactions span#ca-image,
+#cactions span#ca-mediawiki,
+#cactions span#ca-template,
+#cactions span#ca-help,
+#cactions span#ca-category,
+#cactions span#ca-forum,
 #cactions span#ca-talk {
 	font-size: 10px;
 	background: none;
@@ -400,23 +400,23 @@ h1#title {
 	margin-left: 0px;
 }
 #cactions span#ca-article:before,
-#cactions span#ca-nstab-special:before,
-#cactions span#ca-nstab-main:before,
-#cactions span#ca-nstab-user:before,
-#cactions span#ca-nstab-project:before,
-#cactions span#ca-nstab-image:before,
-#cactions span#ca-nstab-mediawiki:before,
-#cactions span#ca-nstab-template:before,
-#cactions span#ca-nstab-help:before,
-#cactions span#ca-nstab-category:before,
-#cactions span#ca-nstab-forum:before {
+#cactions span#ca-special:before,
+#cactions span#ca-main:before,
+#cactions span#ca-user:before,
+#cactions span#ca-project:before,
+#cactions span#ca-image:before,
+#cactions span#ca-mediawiki:before,
+#cactions span#ca-template:before,
+#cactions span#ca-help:before,
+#cactions span#ca-category:before,
+#cactions span#ca-forum:before {
 	content: "[ ";
 }
 #cactions span#ca-talk:before {
 	content: "& ";
 }
 #cactions span#ca-talk:after,
-#cactions span#ca-nstab-special:after {
+#cactions span#ca-special:after {
 	content: " ]";
 }
 
